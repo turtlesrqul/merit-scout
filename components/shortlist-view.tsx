@@ -43,7 +43,8 @@ export function ShortlistView() {
 
   if (savedCandidates.length === 0) {
     return (
-      <Card className="space-y-4">
+      <Card className="space-y-4 border-dashed shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">Empty shortlist</p>
         <h2 className="text-xl font-semibold text-ink-950">No saved candidates yet.</h2>
         <p className="text-sm leading-6 text-ink-700">Run the sample search or browse Talent to save promising builders.</p>
         <Link href="/scout">
@@ -59,7 +60,7 @@ export function ShortlistView() {
         const strongestProject = candidate ? getCandidateProjects(candidate)[0] : null;
         if (!candidate || !rankedCandidate) return null;
         return (
-          <Card className="space-y-4" key={entry.candidateId}>
+          <Card className="space-y-4 shadow-sm" key={entry.candidateId}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">Saved {new Date(entry.savedAt).toLocaleDateString()}</p>
@@ -72,7 +73,7 @@ export function ShortlistView() {
               </div>
             </div>
             <ScoreBars breakdown={rankedCandidate.breakdown} />
-            <div className="rounded-xl border border-ink-100 bg-ink-50 p-3">
+            <div className="rounded-lg border border-ink-100 bg-ink-50 p-3">
               <p className="text-sm font-semibold text-ink-900">Strongest evidence</p>
               <p className="mt-1 text-sm leading-6 text-ink-700">{rankedCandidate.strengths[0]}</p>
               {strongestProject ? <p className="mt-1 text-xs text-ink-500">Strongest project: {strongestProject.title}</p> : null}

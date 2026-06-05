@@ -15,7 +15,7 @@ export function ScoreBars({ breakdown }: { breakdown: ScoreBreakdown }) {
         <div className="grid grid-cols-[128px_1fr_34px] items-center gap-2 text-xs" key={key}>
           <span className="font-medium text-ink-600">{label}</span>
           <span className="h-2 overflow-hidden rounded-full bg-ink-100">
-            <span className="block h-full rounded-full bg-sun-400" style={{ width: `${breakdown[key]}%` }} />
+            <span className="block h-full rounded-full bg-ink-900" style={{ width: `${breakdown[key]}%` }} />
           </span>
           <span className="text-right font-semibold text-ink-900">{breakdown[key]}</span>
         </div>

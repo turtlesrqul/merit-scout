@@ -26,9 +26,9 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
     <AppShell>
       <section className="grid gap-5 xl:grid-cols-[410px_minmax(0,1fr)]">
         <aside className="space-y-4 xl:sticky xl:top-24 xl:self-start">
-          <Card className="space-y-4 border-sun-200">
+          <Card className="space-y-4 border-ink-200 shadow-sm">
             <div className="flex gap-3">
-              <div className="grid h-14 w-14 place-items-center rounded-xl border border-sun-200 bg-sun-100 text-base font-bold text-ink-950">
+              <div className="grid h-14 w-14 place-items-center rounded-md border border-ink-200 bg-ink-950 text-base font-bold text-white">
                 {candidate.avatar}
               </div>
               <div>
@@ -43,7 +43,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
                 <Badge key={skill}>{skill}</Badge>
               ))}
             </div>
-            <div className="rounded-xl border border-ink-100 bg-ink-50 p-4">
+            <div className="rounded-lg border border-ink-100 bg-ink-50 p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.1em] text-ink-500">Overall match</p>
               <p className="text-4xl font-semibold text-ink-950">{ranked.overall}%</p>
             </div>
@@ -51,13 +51,13 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
             <ShortlistButton candidateId={candidate.id} />
           </Card>
 
-          <Card className="space-y-3">
+          <Card className="space-y-3 shadow-sm">
             <h2 className="text-lg font-semibold text-ink-950">Recruiter intelligence</h2>
             <div>
               <p className="text-sm font-semibold text-ink-900">Strongest evidence</p>
               <ul className="mt-2 space-y-1 text-sm leading-6 text-ink-700">
                 {ranked.strengths.map((strength) => (
-                  <li key={strength}>- {strength}</li>
+                  <li className="border-l-2 border-ink-200 pl-3" key={strength}>{strength}</li>
                 ))}
               </ul>
             </div>
@@ -65,7 +65,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
               <p className="text-sm font-semibold text-ink-900">Missing evidence</p>
               <ul className="mt-2 space-y-1 text-sm leading-6 text-ink-700">
                 {ranked.gaps.map((gap) => (
-                  <li key={gap}>- {gap}</li>
+                  <li className="border-l-2 border-ink-200 pl-3" key={gap}>{gap}</li>
                 ))}
               </ul>
             </div>
@@ -76,7 +76,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
           {primaryProject ? <ProjectPreview project={primaryProject} /> : null}
           <div className="grid gap-4 lg:grid-cols-2">
             {candidateProjects.map((project) => (
-              <Card className="space-y-3" key={project.id}>
+              <Card className="space-y-3 shadow-sm" key={project.id}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-semibold text-ink-950">{project.title}</h2>
@@ -88,7 +88,7 @@ export default async function CandidatePage({ params }: CandidatePageProps) {
                   <p className="text-sm font-semibold text-ink-900">Candidate contribution</p>
                   <ul className="mt-2 space-y-1 text-sm leading-6 text-ink-700">
                     {project.candidateContribution.map((item) => (
-                      <li key={item}>- {item}</li>
+                      <li className="border-l-2 border-ink-200 pl-3" key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>

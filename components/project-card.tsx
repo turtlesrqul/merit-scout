@@ -7,15 +7,15 @@ import { Card } from "@/components/ui/card";
 
 export function ProjectCard({ project, candidate }: { project: ProjectEvidence; candidate?: Candidate }) {
   return (
-    <Card className="space-y-4 border-ink-100">
-      <div className="overflow-hidden rounded-xl border border-ink-100 bg-ink-50">
-        <div className="preview-grid flex aspect-video items-center justify-center bg-gradient-to-br from-sun-50 to-white p-5">
-          <div className="w-full rounded-xl border border-ink-100 bg-white/92 p-4 shadow-sm">
+    <Card className="space-y-4 border-ink-100 shadow-sm">
+      <div className="overflow-hidden rounded-lg border border-ink-100 bg-ink-50">
+        <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-white to-ink-50 p-5">
+          <div className="w-full rounded-lg border border-ink-100 bg-white p-4 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.1em] text-ink-500">{project.previewMode.replaceAll("-", " ")}</p>
             <h3 className="mt-2 text-xl font-semibold leading-tight text-ink-950">{project.title}</h3>
             <div className="mt-4 grid gap-2">
               {project.featuresBuilt.slice(0, 3).map((feature) => (
-                <span className="rounded-lg bg-ink-50 px-3 py-2 text-sm text-ink-700" key={feature}>
+                <span className="rounded-md bg-ink-50 px-3 py-2 text-sm text-ink-700" key={feature}>
                   {feature}
                 </span>
               ))}
